@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدرسة - إدارة الأخبار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1abc9c 0%, #27ae60 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #27ae60 0%, #1abc9c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .admin-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .admin-content {
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #27ae60;
+            border-bottom-color: #27ae60;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #27ae60;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .btn-primary {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #219653;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2980b9;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .news-list {
+            margin-top: 30px;
+        }
+
+        .news-item {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .news-item h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .news-item .date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .news-item .actions {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+        }
+
+        .division-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .division-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .division-card.selected {
+            border-color: #27ae60;
+            background: #f0fff4;
+        }
+
+        .division-card h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .section-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input {
+            margin-left: 8px;
+            width: auto;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-cogs"></i> لوحة تحكم مدرسة غزة ثانوي خارجي</h1>
+            <p>إدارة الأخبار والتحديثات - الصف الحادي عشر</p>
+        </div>
+
+        <div class="admin-content">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="add-news">إضافة خبر جديد</button>
+                <button class="tab-btn" data-tab="manage-news">إدارة الأخبار</button>
+                <button class="tab-btn" data-tab="backup">نسخ احتياطي</button>
+            </div>
+
+            <!-- تبويب إضافة خبر جديد -->
+            <div class="tab-content active" id="add-news">
+                <h2><i class="fas fa-plus-circle"></i> إضافة خبر جديد</h2>
+                
+                <div id="message-container"></div>
+
+                <form id="news-form">
+                    <div class="form-group">
+                        <label>عنوان الخبر:</label>
+                        <input type="text" id="news-title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>محتوى الخبر:</label>
+                        <textarea id="news-content" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>تاريخ الخبر:</label>
+                        <input type="date" id="news-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوع الخبر:</label>
+                        <select id="news-type">
+                            <option value="عام">عام</option>
+                            <option value="مهم">مهم</option>
+                            <option value="عاجل">عاجل</option>
+                            <option value="إعلان">إعلان</option>
+                            <option value="ورشة عمل">ورشة عمل</option>
+                            <option value="امتحان">امتحان</option>
+                            <option value="نشاط">نشاط</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رابط صورة أو فيديو (اختياري):</label>
+                        <input type="url" id="news-media" placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوع الوسائط:</label>
+                        <select id="media-type">
+                            <option value="image">صورة</option>
+                            <option value="video">فيديو يوتيوب</option>
+                        </select>
+                    </div>
+
+                    <h3>اختر الشعب المستهدفة:</h3>
+                    
+                    <div class="division-selector">
+                        <div class="division-card" data-division="scientific">
+                            <h4><i class="fas fa-flask"></i> القسم العلمي</h4>
+                            <div class="section-checkboxes">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sci-all" data-section="all">
+                                    <label for="sci-all">جميع الشعب</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sci-1" data-section="شعبة علمي 1">
+                                    <label for="sci-1">شعبة علمي 1</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sci-2" data-section="شعبة علمي 2">
+                                    <label for="sci-2">شعبة علمي 2</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sci-3" data-section="شعبة علمي 3">
+                                    <label for="sci-3">شعبة علمي 3</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sci-4" data-section="شعبة علمي 4">
+                                    <label for="sci-4">شعبة علمي 4</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sci-5" data-section="شعبة علمي 5">
+                                    <label for="sci-5">شعبة علمي 5</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sci-6" data-section="شعبة علمي 6">
+                                    <label for="sci-6">شعبة علمي 6</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="division-card" data-division="literary">
+                            <h4><i class="fas fa-book"></i> القسم الأدبي</h4>
+                            <div class="section-checkboxes">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="lit-all" data-section="all">
+                                    <label for="lit-all">جميع الشعب</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="lit-1" data-section="شعبة أدبي 1">
+                                    <label for="lit-1">شعبة أدبي 1</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="lit-2" data-section="شعبة أدبي 2">
+                                    <label for="lit-2">شعبة أدبي 2</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="lit-3" data-section="شعبة أدبي 3">
+                                    <label for="lit-3">شعبة أدبي 3</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="lit-4" data-section="شعبة أدبي 4">
+                                    <label for="lit-4">شعبة أدبي 4</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> حفظ الخبر
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="previewNews()">
+                        <i class="fas fa-eye"></i> معاينة
+                    </button>
+                </form>
+            </div>
+
+            <!-- تبويب إدارة الأخبار -->
+            <div class="tab-content" id="manage-news">
+                <h2><i class="fas fa-list"></i> إدارة الأخبار الحالية</h2>
+                <div id="news-list" class="news-list">
+                    <!-- سيتم ملء هذا القسم ديناميكياً -->
+                </div>
+            </div>
+
+            <!-- تبويب النسخ الاحتياطي -->
+            <div class="tab-content" id="backup">
+                <h2><i class="fas fa-download"></i> النسخ الاحتياطي والاستعادة</h2>
+                
+                <div class="form-group">
+                    <button class="btn btn-primary" onclick="downloadBackup()">
+                        <i class="fas fa-download"></i> تحميل نسخة احتياطية
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('restore-file').click()">
+                        <i class="fas fa-upload"></i> استعادة من نسخة احتياطية
+                    </button>
+                    <input type="file" id="restore-file" style="display: none;" accept=".json" onchange="restoreBackup(this)">
+                </div>
+
+                <div class="form-group">
+                    <button class="btn btn-danger" onclick="clearAllNews()">
+                        <i class="fas fa-trash"></i> حذف جميع الأخبار
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحميل البيانات من ملف data.js
+        let gradeData = {};
+
+        // محاولة تحميل البيانات
+        async function loadData() {
+            try {
+                const response = await fetch('data.js');
+                const text = await response.text();
+                // استخراج البيانات من ملف JavaScript
+                eval(text);
+                displayNewsList();
+            } catch (error) {
+                console.error('خطأ في تحميل البيانات:', error);
+            }
+        }
+
+        // إدارة التبويبات
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // إزالة النشاط من جميع التبويبات
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // تفعيل التبويب المحدد
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // إدارة اختيار "جميع الشعب"
+        document.getElementById('sci-all').addEventListener('change', function() {
+            const scientificCheckboxes = document.querySelectorAll('[id^="sci-"]:not(#sci-all)');
+            scientificCheckboxes.forEach(cb => cb.checked = this.checked);
+        });
+
+        document.getElementById('lit-all').addEventListener('change', function() {
+            const literaryCheckboxes = document.querySelectorAll('[id^="lit-"]:not(#lit-all)');
+            literaryCheckboxes.forEach(cb => cb.checked = this.checked);
+        });
+
+        // تعيين التاريخ الحالي
+        document.getElementById('news-date').valueAsDate = new Date();
+
+        // معالج إرسال النموذج
+        document.getElementById('news-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            addNews();
+        });
+
+        function addNews() {
+            const title = document.getElementById('news-title').value;
+            const content = document.getElementById('news-content').value;
+            const date = document.getElementById('news-date').value;
+            const type = document.getElementById('news-type').value;
+            const media = document.getElementById('news-media').value;
+            const mediaType = document.getElementById('media-type').value;
+
+            // تحويل التاريخ إلى تنسيق عربي
+            const dateObj = new Date(date);
+            const arabicDate = dateObj.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // جمع الشعب المختارة
+            const selectedSections = [];
+            
+            // القسم العلمي
+            if (document.getElementById('sci-all').checked) {
+                for (let i = 1; i <= 6; i++) {
+                    selectedSections.push({division: 'scientific', section: `شعبة علمي ${i}`});
+                }
+            } else {
+                for (let i = 1; i <= 6; i++) {
+                    if (document.getElementById(`sci-${i}`).checked) {
+                        selectedSections.push({division: 'scientific', section: `شعبة علمي ${i}`});
+                    }
+                }
+            }
+
+            // القسم الأدبي
+            if (document.getElementById('lit-all').checked) {
+                for (let i = 1; i <= 4; i++) {
+                    selectedSections.push({division: 'literary', section: `شعبة أدبي ${i}`});
+                }
+            } else {
+                for (let i = 1; i <= 4; i++) {
+                    if (document.getElementById(`lit-${i}`).checked) {
+                        selectedSections.push({division: 'literary', section: `شعبة أدبي ${i}`});
+                    }
+                }
+            }
+
+            if (selectedSections.length === 0) {
+                showMessage('يرجى اختيار شعبة واحدة على الأقل', 'error');
+                return;
+            }
+
+            // إنشاء كائن الخبر
+            const newsItem = {
+                title: title,
+                content: content,
+                date: arabicDate,
+                badge: type
+            };
+
+            // إضافة الوسائط إذا كانت متوفرة
+            if (media) {
+                if (mediaType === 'video') {
+                    newsItem.video = media;
+                } else {
+                    newsItem.image = media;
+                }
+            } else {
+                // صورة افتراضية حسب نوع الخبر
+                newsItem.image = getDefaultImage(type);
+            }
+
+            // إضافة الخبر للشعب المختارة
+            selectedSections.forEach(({division, section}) => {
+                if (!gradeData[division] || !gradeData[division][section]) {
+                    return;
+                }
+                
+                if (!gradeData[division][section].news) {
+                    gradeData[division][section].news = [];
+                }
+                
+                gradeData[division][section].news.unshift(newsItem);
+            });
+
+            // حفظ البيانات
+            saveData();
+            
+            // إعادة تعيين النموذج
+            document.getElementById('news-form').reset();
+            document.getElementById('news-date').valueAsDate = new Date();
+            
+            // إظهار رسالة نجاح
+            showMessage(`تم إضافة الخبر بنجاح إلى ${selectedSections.length} شعبة`, 'success');
+            
+            // تحديث قائمة الأخبار
+            displayNewsList();
+        }
+
+        function getDefaultImage(type) {
+            const defaultImages = {
+                'عام': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                'مهم': 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                'عاجل': 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                'إعلان': 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                'ورشة عمل': 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                'امتحان': 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                'نشاط': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+            };
+            return defaultImages[type] || defaultImages['عام'];
+        }
+
+        function saveData() {
+            // إنشاء محتوى ملف JavaScript جديد
+            const jsContent = `// بيانات الصف الحادي عشر - القسم العلمي والأدبي
+const gradeData = ${JSON.stringify(gradeData, null, 4)};`;
+
+            // تحميل الملف
+            const blob = new Blob([jsContent], { type: 'application/javascript' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data.js';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showMessage('تم حفظ البيانات! يرجى استبدال ملف data.js في موقعك بالملف المحمل', 'success');
+        }
+
+        function displayNewsList() {
+            const newsList = document.getElementById('news-list');
+            newsList.innerHTML = '';
+
+            // جمع جميع الأخبار من جميع الشعب
+            const allNews = [];
+            
+            Object.keys(gradeData).forEach(division => {
+                Object.keys(gradeData[division]).forEach(section => {
+                    if (gradeData[division][section].news) {
+                        gradeData[division][section].news.forEach((news, index) => {
+                            allNews.push({
+                                ...news,
+                                division,
+                                section,
+                                index
+                            });
+                        });
+                    }
+                });
+            });
+
+            // ترتيب الأخبار حسب التاريخ
+            allNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            // عرض الأخبار
+            allNews.forEach(news => {
+                const newsDiv = document.createElement('div');
+                newsDiv.className = 'news-item';
+                newsDiv.innerHTML = `
+                    <div class="actions">
+                        <button class="btn btn-danger" onclick="deleteNews('${news.division}', '${news.section}', ${news.index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <h3>${news.title}</h3>
+                    <div class="date">${news.date} - ${news.section}</div>
+                    <p>${news.content}</p>
+                    <small>النوع: ${news.badge}</small>
+                `;
+                newsList.appendChild(newsDiv);
+            });
+        }
+
+        function deleteNews(division, section, index) {
+            if (confirm('هل أنت متأكد من حذف هذا الخبر؟')) {
+                gradeData[division][section].news.splice(index, 1);
+                displayNewsList();
+                showMessage('تم حذف الخبر بنجاح', 'success');
+            }
+        }
+
+        function showMessage(message, type) {
+            const container = document.getElementById('message-container');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type === 'error' ? 'error-message' : 'success-message';
+            messageDiv.textContent = message;
+            
+            container.innerHTML = '';
+            container.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        function previewNews() {
+            const title = document.getElementById('news-title').value;
+            const content = document.getElementById('news-content').value;
+            
+            if (!title || !content) {
+                showMessage('يرجى ملء العنوان والمحتوى أولاً', 'error');
+                return;
+            }
+            
+            alert(`معاينة الخبر:\n\nالعنوان: ${title}\n\nالمحتوى: ${content}`);
+        }
+
+        function downloadBackup() {
+            const backup = {
+                timestamp: new Date().toISOString(),
+                data: gradeData
+            };
+            
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `school-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function restoreBackup(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const backup = JSON.parse(e.target.result);
+                    gradeData = backup.data;
+                    displayNewsList();
+                    showMessage('تم استعادة النسخة الاحتياطية بنجاح', 'success');
+                } catch (error) {
+                    showMessage('خطأ في قراءة ملف النسخة الاحتياطية', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function clearAllNews() {
+            if (confirm('هل أنت متأكد من حذف جميع الأخبار؟ هذا الإجراء لا يمكن التراجع عنه!')) {
+                Object.keys(gradeData).forEach(division => {
+                    Object.keys(gradeData[division]).forEach(section => {
+                        if (gradeData[division][section].news) {
+                            gradeData[division][section].news = [];
+                        }
+                    });
+                });
+                displayNewsList();
+                showMessage('تم حذف جميع الأخبار', 'success');
+            }
+        }
+
+        // تحميل البيانات عند بدء التشغيل
+        loadData();
+    </script>
+</body>
+</html>
